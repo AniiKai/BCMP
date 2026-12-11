@@ -1,0 +1,10 @@
+BCMP - Bladen's Crusty Music Player!
+
+Webapp for browsing and playing my music! I'm gonna slowly turn it into more of a streaming service type design because I'm going to be building another programming project off of this at a later point (self hosted streaming service using slsk as a database :)) But for now it's just a menu of all my music (or any music you want, it reads the album, artist, and track metadata of all mp3, flac, and wav files in the Music/ directory and turns them into album buttons in the user interface) with a music player at the bottom :)
+
+Dependencies---
+django
+django-corheaders (optional, for django dev serv)
+tinytag
+create a python venv in this directory and install all of these..
+then with all that you should be all good to go, (test with npx install httpserver && npx httpserver, and then in another shell in the dj/ directory python manage.py runserver 0.0.0.0:8000)

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+	<title>Music!</title>
+	<script src="scripts/script.js" type="module"></script>
+</head>
+<body>
+	<p class="backBtn" id="back">
+		<a href="../">Back</a>
+	</p>
+	<div id="player">
+	<div id="player-progress">
+		<div id="player-progress-filled"></div>	
+	</div>
+	<div id="player-flex">
+		<div id="player-ui">
+			<div id="player-meta">
+				<div id="player-meta-cover">
+				</div>
+				<div id="player-meta-text">
+					<p id="player-title">-</p>
+					<p id="player-artist">-</p>
+				</div>
+			</div>
+			<div id="player-controls">
+				<div id="player-buttons-container">
+				<button class="player-btn" id="prev">⏮︎</button>
+				<button class="player-btn" role="button" aria-label="Play" data-playing="false" id="play">▶︎</button>
+				<button class="player-btn" id="next">⏭︎</button>
+				</div>
+			</div>
+			<div id="player-timeline">
+				<span id="player-time-current">00:00:00</span>
+				<span id="player-time-duration">00:00:00</span>
+			</div>
+			<div id="player-volume-container">
+				<input type="range" id="volume" min="0" max="1" value="1" step="0.01" class="player-volume"/>
+			</div>
+		</div>
+	</div>
+		<audio id="audio">
+			<source src="Music/inthedarkfinal.flac"/>
+		</audio>
+	</div>
+	<div id="header" class="header">
+	<h1>Music I've Made</h1>
+	</div>
+	<div id='albums'>
+	</div>
+</body>
+</html>
