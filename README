@@ -8,3 +8,14 @@ django-corheaders (optional, for django dev serv)
 tinytag
 create a python venv in this directory and install all of these..
 then with all that you should be all good to go, (test with npx install httpserver && npx httpserver, and then in another shell in the dj/ directory python manage.py runserver 0.0.0.0:8000)
+
+
+TODO / roadmap of stuffs
+-I like want to change the django api to do all the file reading and junk when the server starts then store it all in memory and send it out on request cuz once I start having a rly big library of stuff itll start being slow (probably? maybe? maybe not idk its more efficient regardless tho)...
+-Alternatively I could have it save all the stuff thats already been parsed in a file and load said file on request, and then have another API call that will get it to add new stuff to the json file...
+the first one is probably the better idea for what it currently is, but once it starts morphing into the slsk web front-end streaming platform thing I'm gonna need to switch it to the second one..
+
+-Make the currently played track highlighted in album view.
+-Make clicking on the artist or track name in the player take you to the album view. 
+-I can probably make it look better.... (this would take a lot of work as I'd need to learn how to be a good graphic / ux designer (I AM NOT))
+-make the player feel nicer on mobile (the scroll bar sucks johnson rn if ur not using it with a mouse)
