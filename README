@@ -4,7 +4,7 @@ Webapp for browsing and playing my music! I'm gonna slowly turn it into more of 
 
 Dependencies---
 django
-django-corheaders (optional, for django dev serv)
+django-cors-headers (optional, for django dev serv)
 tinytag
 create a python venv in this directory and install all of these..
 then with all that you should be all good to go, (test with npx install httpserver && npx httpserver, and then in another shell in the dj/ directory python manage.py runserver 0.0.0.0:8000)
