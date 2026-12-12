@@ -6,7 +6,17 @@ Dependencies---
 django
 django-cors-headers (optional, for django dev serv)
 tinytag
-create a python venv in this directory and install all of these..
+
+INSTALLATION (with django development server + Node.js httpserver)
+* create a python venv in this directory and install the above dependencies
+python -m venv .venv
+- start it
+source .venv/bin/activate
+- install dependencies
+python -m pip install django django-cors-headers tinytag
+* create a new django server in a temporary directory (eg. _dj)
+django-admin startproject serv _dj
+- create a new app
 then with all that you should be all good to go, (test with npx install httpserver && npx httpserver, and then in another shell in the dj/ directory python manage.py runserver 0.0.0.0:8000)
 
 
