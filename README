@@ -16,8 +16,22 @@ source .venv/bin/activate
 python -m pip install django django-cors-headers tinytag
 * create a new django server in a temporary directory (eg. _dj)
 django-admin startproject serv _dj
-- create a new app
-then with all that you should be all good to go, (test with npx install httpserver && npx httpserver, and then in another shell in the dj/ directory python manage.py runserver 0.0.0.0:8000)
+* edit serv/settings.py and add localhost (plus httpservers default port)
+CORS_ALLOWED_ORIGINS = ["http://localhost:8080", "http://127.0.0.1:8080"] # (and your machines ip address on ur LAN if you want)
+* edit the ALLOWED_HOSTS array to:
+ALLOWED_HOSTS = ['localhost', '127.0.0.1'] # (+ ur machines ip on ur LAN if you want)
+* append this to INSTALLED_APPS (you can just add it to the bottom of the array)
+'corsheaders',
+* add this in the middle of MIDDLEWARE (before CommonMiddleware)
+'corsheaders.middleware.CorsMiddleware',
+* now you can settings.py to the dj/serv directory. You may delete _dj/ now
+* switch to dj/ and run 
+python manage.py runserver
+* CTRL^C to exit (you just set up the db.sqlite3 file)
+* now cd .. and edit scripts/script.js to change the fetch function call from fetch("/api/bcmp") to
+fetch("http://localhost:8000/bcmp") // or fetch("http://[YOUR LOCAL IP ADDRESS]:8000/bcmp/") (if you want to test on seperate devices)
+
+then with all that you should be all good to go, (test with npx httpserver, and then in another shell in the dj/ directory python manage.py runserver 0.0.0.0:8000)
 
 
 TODO / roadmap of stuffs
@@ -27,5 +41,6 @@ the first one is probably the better idea for what it currently is, but once it 
 
 -Make the currently played track highlighted in album view.
 -Make clicking on the artist or track name in the player take you to the album view. 
+-Add a filter menu at the top (filter by Album, Single, All, Sort By Release Date, Name)
 -I can probably make it look better.... (this would take a lot of work as I'd need to learn how to be a good graphic / ux designer (I AM NOT))
 -make the player feel nicer on mobile (the scroll bar sucks johnson rn if ur not using it with a mouse)
