@@ -1,15 +1,17 @@
 from django.shortcuts import render
 from django.http import JsonResponse
+from django.conf import settings
 from tinytag import TinyTag
 import os
 
 # Create your views here.
 def lsAlbums(request):
-    path = "../Music/"
-    directories = [{"dir": os.path.join(path, n), "songFiles": [], "image": "", "year": "", "artist": "", "album": ""} for n in os.listdir(path) if os.path.isdir(os.path.join(path,n))]
+    pathTrim = "../Music/"
+    path = settings.BASE_DIR / pathTrim
+    directories = [{"dir": os.path.join(path, n), "songFiles": [], "image": "", "year": "[NO YEAR]", "artist": "[NO ARTIST]", "album": "[NO ALBUM]"} for n in os.listdir(path) if os.path.isdir(os.path.join(path,n))]
     for directory in directories:
         directory["songFiles"] = [{"path": os.path.join(directory["dir"], song), "title": "", "duration": 0.0, "trackNumber": 0, "trackPos": 0} for song in os.listdir(directory["dir"]) if ('.mp3' in song) or ('.flac' in song) or ('.wav' in song)]       
-        images = [os.path.join(directory["dir"], img) for img in os.listdir(directory["dir"]) if ('.png' in img) or ('.jpg' in img) or ('.jpeg' in img)]
+        images = [os.path.join(directory["dir"].replace(os.path.join(settings.BASE_DIR,''), ''), img) for img in os.listdir(directory["dir"]) if ('.png' in img) or ('.jpg' in img) or ('.jpeg' in img)]
         if len(images) > 0:
             directory["image"] = images[0];
         fieldsFilled = [False, False, False];
@@ -37,7 +39,9 @@ def lsAlbums(request):
                 song["trackNumber"] = tag.track;
             else:
                 song["trackNumber"] = song["path"]
+            song["path"] = song["path"].replace(os.path.join(settings.BASE_DIR, ''), '')
         directory["songFiles"].sort(key=lambda sf: sf["trackNumber"])
+        directory["dir"] = directory["dir"].replace(os.path.join(settings.BASE_DIR, ''), '')
         for i in range(len(directory["songFiles"])):
             directory["songFiles"][i]["trackPos"] = i;
 

@@ -41,10 +41,10 @@ function createYearContainer(year) {
 }
 
 async function readFiles() {
-	const r = await fetch("http://localhost:8000/bcmp/");
+	const r = await fetch("/api/bcmp/");
 	const str = await r.json();
 	let year = "";
-	let yearsContainer = "";
+	let yearsContainer = createYearContainer(year);
 	str.albums.forEach((album) => { 
 		if (album.year != year) {
 			year = album.year;
@@ -56,7 +56,7 @@ async function readFiles() {
 		// image
 		const img = document.createElement('img');
 		img.className = 'album-img';
-		img.src = album.image;
+		img.src = 'mu/'+album.image;
 		cont.appendChild(img);
 		// album
 		const p = document.createElement('p');	
@@ -81,7 +81,7 @@ async function readFiles() {
 			details.appendChild(detailsHead);
 			const detailsImg = document.createElement('img');
 			detailsImg.className = "details-img";
-			detailsImg.src = album.image; 
+			detailsImg.src = 'mu/'+album.image; 
 			detailsHead.appendChild(detailsImg);
 			const detailsTextBox = document.createElement('div');
 			detailsTextBox.className = "details-text";
@@ -109,7 +109,7 @@ async function readFiles() {
 
 				songBtn.addEventListener("click", () => {
 					playlist = [];
-					album.songFiles.forEach((pSong) => {playlist.push({path: pSong.path, title: pSong.title, artist: album.artist});});
+					album.songFiles.forEach((pSong) => {playlist.push({path: 'mu/'+pSong.path, title: pSong.title, artist: album.artist});});
 					curTrack = song.trackPos;
 					playOnLoad = true;
 					loadTrack(playlist[curTrack], false);
