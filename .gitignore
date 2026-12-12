@@ -6,6 +6,6 @@ lib64
 include/*
 pyvenv.cfg
 .venv/*
-dj/data/*
 dj/serv/settngs.py
 dj/db.sqlite3
+dj/data/*
